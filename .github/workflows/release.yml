@@ -1,0 +1,22 @@
+name: Windows release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Test Bolo
+        run: python -B Bolo/tests.py
+      - name: Package tracked files
+        run: git archive --format=zip --output=Bolo-Windows.zip HEAD Bolo "Start Bolo.cmd" "Setup Offline.cmd" README.md
+      - name: Create draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$env:GITHUB_REF_NAME" Bolo-Windows.zip --verify-tag --draft --title "Bolo $env:GITHUB_REF_NAME" --notes "Extract the ZIP and follow README.md. Python 3.10 required."

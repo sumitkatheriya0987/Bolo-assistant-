@@ -1,0 +1,11 @@
+Bolo/Notes/
+Bolo/model/
+Bolo/offline_env/
+__pycache__/
+*.pyc
+.env*
+contacts.json
+*.wav
+*.log
+*.vcf
+*.zip
